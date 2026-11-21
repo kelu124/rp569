@@ -6,7 +6,7 @@ What: ...
 Why: ...
 -->
 
-## pending — 2026-11-21 — Board v1.2 (D-035); KiCad files become the source of truth (D-036)
+## 1153b9a — 2026-11-21 — Board v1.2 (D-035); KiCad files become the source of truth (D-036)
 What: `hardware/rp569-routed.kicad_pcb/.kicad_sch/.kicad_pro` (user's v1.2 layout: USB3 SS + USB2 pairs coupled and
 matched, ESD in line, H5 GXN/GXP SerDes header, R52 1V2_CH -> GPIO45/ADC5, power pours, re-placement), generated
 rp569.kicad_pcb/pro removed, `hardware/production/` + `hardware/gerber_to_order/` (JLCPCB via Fabrication Toolkit),
