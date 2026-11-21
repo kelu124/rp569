@@ -10,3 +10,5 @@ hardware/autoroute/*.kicad_prl
 python/**/__pycache__/
 python/*.egg-info/
 python/build/
+hardware_v*.zip
+*.bak

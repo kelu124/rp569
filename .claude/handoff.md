@@ -4,6 +4,12 @@ Read this first when resuming. Details live in `specification.md` (D-xxx), `docs
 
 ## State
 
+- **2026-11-21: board v1.2** (D-035/D-036): user re-placed and re-routed the board in KiCad. The KiCad files
+  `hardware/rp569-routed.*` are now the source of truth; `hardware/gen/` (board.py, build.sh, gen_fab.py) is
+  deprecated; production files are exported by the user from KiCad into `hardware/production/` and
+  `hardware/gerber_to_order/`. Open before ordering: 5 DRC errors (QR code vs vias), silkscreen says "v1.1".
+  The v1.0 notes below are history.
+
 - **v1.0 board done**: `hardware/rp569-routed.kicad_pcb` (+ `rp569-routed.kicad_pro`), tag `v1.0`. Fully routed:
   0 unconnected, 0 DRC errors (118 warnings: 116 silkscreen, 2 lib_footprint). 3 mm rounded corners; header pin
   labels on B.SilkS; SW1 printed `RPDFU`, SW5 `BOOT` (D-023).

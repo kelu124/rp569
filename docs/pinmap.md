@@ -63,7 +63,7 @@ analyser inputs and drive the bus.
 | GPIO34 | PWM9 A | RP_LED_R | Discrete RGB LED (D-005), active low via series R |
 | GPIO35 | PWM9 B | RP_LED_G | |
 | GPIO38 | PWM11 A | RP_LED_B | |
-| GPIO40–45 | ADC0–5 / GPIO | EXT0–5 | RP EXT header 1x10: 3V3, DBG_TX, DBG_RX, ADC0–5, GND |
+| GPIO40–45 | ADC0–5 / GPIO | EXT0–5 | RP EXT header 1x10: 3V3, DBG_TX, DBG_RX, ADC0–5, GND. Board v1.2: ADC5 (GPIO45) also reads 1V2_CH through R52 1 kΩ (D-035), keep it an input |
 | GPIO31, GPIO39 | GPIO | RP_BTN1, RP_BTN2 | User buttons to GND, 10k pull-ups to +3V3 |
 | — | USB DP/DM | USB-C | Dedicated pins |
 | — | QSPI | Flash + BOOTSEL | Dedicated pins |
@@ -88,7 +88,7 @@ analyser inputs and drive the bus.
 | 57 PA12 / 58 PA13 | GPIO | CH_BTN1, CH_BTN2 | User buttons to GND, 10k pull-ups to 3V3_CH |
 | 15 PA5 | HD0 / boot | CH_BOOT_SW (via 1k) | BOOT button + 2-pin jumper `CH BOOT JP` to GND: fitted = bootloader at every power-up |
 | 67, 68 | XO/XI | — | 30 MHz crystal, 15 pF |
-| 65, 66 | GXM/GXP | — | SerDes, not connected |
+| 65, 66 | GXM/GXP | GXN/GXP | SerDes pair to header H5 (board v1.2, D-035) |
 | 28 PA17, 36 PB3, 37 PB4, 40 PA16, 41 PB7, 43 PB8, 44 PB9, 45 PB22, 46 PB10, 47 PB23, 48 PB11, 49 PB24 | — | CH_EXTx | Spare header 2x07 (12 GPIO in this order + 3V3_CH + GND) |
 
 ## 6. Constraints to respect in firmware / schematic

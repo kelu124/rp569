@@ -1,5 +1,10 @@
 # Layout status
 
+**Board v1.2 (2026-11-21, D-035/D-036):** re-placed and re-routed by the user in KiCad (coupled USB pairs, SerDes
+header H5, 1V2_CH on ADC5). The KiCad files `hardware/rp569-routed.*` are now the source of truth and the production
+files are exported from KiCad into `hardware/production/`; the generator described below (`hardware/gen/`) is
+deprecated and reflects v1.0/v1.1 only. The rest of this page is the v1.0 history.
+
 Status: **v0.3, 2026-10-24. Schematic complete, PCB placed (50×70 mm, two-sided).** **v1.0 board:
 `hardware/rp569-routed.kicad_pcb`** — KRT autoroute finished by hand, 0 unconnected, 0 DRC errors (D-021:
 some tracks on In1). Production files in `hardware/jlcpcb/` (D-022). Still to do before ordering: USB pairs as
@@ -11,7 +16,7 @@ coupled pairs, silkscreen; see `.claude/todo.md`.
 
 (v1.0, `kicad-cli pcb render` of `hardware/rp569-routed.kicad_pcb`)
 
-## How the KiCad files are produced
+## How the KiCad files were produced (v1.0/v1.1, deprecated)
 
 Everything under `hardware/` is generated from `hardware/gen/board.py` (parts, footprints, pin→net map):
 
@@ -108,7 +113,7 @@ project file `rp569-routed.kicad_pro` is a copy of `hardware/rp569.kicad_pro`); 
 finishing. `hardware/rp569.kicad_pcb` stays the generated, unrouted source of truth; after a `board.py` change,
 regenerate and re-run the chain rather than editing the autorouted copy.
 
-## Production files (v1.0, D-022)
+## Production files (v1.0/v1.1, D-022; replaced in v1.2 by `hardware/production/`, see production.md)
 
 ```bash
 python3 hardware/gen/gen_fab.py      # DRC gate -> hardware/jlcpcb/

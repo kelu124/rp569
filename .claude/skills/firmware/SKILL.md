@@ -19,7 +19,7 @@ Machine setup, udev rules and tool updates: `docs/toolchain.md`. **CH569 datashe
 | Toolchain | Pico SDK 2.2.0 `~/.pico-sdk/sdk/2.2.0` (has TinyUSB), `/usr/bin/arm-none-eabi-gcc` 10.3, cmake 3.25, ninja | xPack `riscv-none-elf-gcc` 15.2 in `~/.local/xPacks/@xpack-dev-tools/riscv-none-elf-gcc/15.2.0-1.1/.content/bin` (build.sh adds it to PATH) |
 | Output | `build/rp569_rp2350.uf2` (~76 KB) | `build/rp569_ch569.bin` (~21 KB) / `.hex` |
 | Flash | RPDFU (BOOTSEL) + RUN → copy uf2, or `picotool load -x` (`/usr/local/bin/picotool` 2.3); running fw: `dfu` command or `picotool load -f -x` | `ch boot` in the RP2350 CLI → flasher within ~10 s. `wch-ch56x-isp -vr -f=build/rp569_ch569.bin` (wchisp 0.3.0 cannot flash bootloader 2.70). New chip: first `-d=off` (DEBUG_EN blocks programming, `e0 00`) and `-b=off` (download pin PA13 → PA5), one `ch boot` each. `docs/toolchain.md` |
-| Pins | `boards/rp569.h` (`RP569_*`), from `hardware/gen/board.py` | `src/bridge_config.h` |
+| Pins | `boards/rp569.h` (`RP569_*`), from the schematic (`hardware/rp569-routed.kicad_sch`; `hardware/gen/board.py` up to v1.1) | `src/bridge_config.h` |
 
 The shell env sets `PICO_SDK_PATH=/home/kelu/projets/pico-sdk/` (SDK 2.1.0); `build.sh` ignores it and uses 2.2
 (override: `RP569_PICO_SDK=...`). `~/pico/pico-sdk` is 1.5 (no RP2350): never use it.

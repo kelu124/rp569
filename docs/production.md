@@ -1,26 +1,21 @@
 # Production (JLCPCB)
 
-How to order the v1.0 board, fabricated and assembled by JLCPCB. Background: [bill of materials](bom.md),
+How to order the v1.2 board, fabricated and assembled by JLCPCB. Background: [bill of materials](bom.md),
 [layout and routing](layout.md).
 
 ## Files
 
 | File | Where it goes |
 |---|---|
-| [rp569-gerbers.zip](https://github.com/kelu124/rp569/raw/main/hardware/jlcpcb/rp569-gerbers.zip) | PCB order → *Add gerber file* |
-| [rp569-bom.csv](https://github.com/kelu124/rp569/blob/main/hardware/jlcpcb/rp569-bom.csv) | PCB Assembly → BOM |
-| [rp569-cpl.csv](https://github.com/kelu124/rp569/blob/main/hardware/jlcpcb/rp569-cpl.csv) | PCB Assembly → CPL (pick and place) |
+| [rp569-routed.zip](https://github.com/kelu124/rp569/raw/main/hardware/production/rp569-routed.zip) | PCB order → *Add gerber file* |
+| [bom.csv](https://github.com/kelu124/rp569/blob/main/hardware/production/bom.csv) | PCB Assembly → BOM |
+| [positions.csv](https://github.com/kelu124/rp569/blob/main/hardware/production/positions.csv) | PCB Assembly → CPL (pick and place) |
 
-All three come from the routed board `hardware/rp569-routed.kicad_pcb`:
-
-```bash
-python3 hardware/gen/gen_fab.py
-```
-
-The script runs a DRC first and writes nothing unless there are 0 unconnected items and 0 errors. The gerbers use
-the settings of JLCPCB's KiCad guide: Protel file extensions, no X2/netlist attributes, soldermask subtracted
-from silkscreen, Excellon drill in mm with decimal format, absolute origin, separate PTH/NPTH files.
-The unzipped files are in `hardware/jlcpcb/gerbers/` for a look in KiCad's Gerber viewer.
+All three are exported by the user from the routed board `hardware/rp569-routed.kicad_pcb` in KiCad with the
+Fabrication Toolkit plugin (options in `hardware/fabrication-toolkit-options.json`), which also writes
+`designators.csv` and `netlist.ipc`. `hardware/gerber_to_order/` holds a second gerber zip made in KiCad for the
+JLCPCB order page. Run a DRC in KiCad before exporting. `hardware/jlcpcb/` holds the v1.1 files (written by the
+deprecated `hardware/gen/gen_fab.py`): do not order from it.
 
 ## PCB order settings
 
@@ -44,10 +39,8 @@ The unzipped files are in `hardware/jlcpcb/gerbers/` for a look in KiCad's Gerbe
   differs from JLCPCB's for some packages.
 - Stock and prices in [bom.md](bom.md) are from a catalogue snapshot (2026-10-23): check stock when ordering.
 
-## Before ordering v1.0
+## Before ordering v1.2
 
-- Re-route the USB pairs as coupled pairs (today the P/N length mismatch is 5–9 mm on five of the six pairs).
-- Clean up the silkscreen (labels over pads, missing connector and button labels). The header pins are labelled
-  on the bottom silkscreen (`hardware/gen/add_header_labels.py`).
+- Clear the DRC errors (QR code too close to vias) and check the silkscreen version text.
 - Confirm the 90 Ω impedance with JLCPCB.
-- Regenerate the files (`gen_fab.py`) and the [images](images/) (`gen_renders.py`) after any board change.
+- Export the files from KiCad again after any board change, and regenerate the [images](images/) (`gen_renders.py`).

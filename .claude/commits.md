@@ -6,6 +6,18 @@ What: ...
 Why: ...
 -->
 
+## pending — 2026-11-21 — Board v1.2 (D-035); KiCad files become the source of truth (D-036)
+What: `hardware/rp569-routed.kicad_pcb/.kicad_sch/.kicad_pro` (user's v1.2 layout: USB3 SS + USB2 pairs coupled and
+matched, ESD in line, H5 GXN/GXP SerDes header, R52 1V2_CH -> GPIO45/ADC5, power pours, re-placement), generated
+rp569.kicad_pcb/pro removed, `hardware/production/` + `hardware/gerber_to_order/` (JLCPCB via Fabrication Toolkit),
+renders rp569-F/M.png, fp-lib-table (EasyEDA Windows path removed); `hardware/gen/README.md` deprecation note;
+.gitignore (`hardware_v*.zip`, `*.bak`); drc_check.py / remove_dangling.py on rp569-routed.kicad_pro; spec D-035,
+D-036; CLAUDE.md, README, docs (index, layout, production, bom, pinmap), handoff, skills kicad-board, jlcpcb-parts,
+firmware; done, todo (v1.2 bring-up checks, QR-code DRC, schematic PDF).
+Why: user updated the hardware to v1.2 and asked to log the changes vs v1.1 (board #1); fixes the D-032 USB3 routing
+and adds the two board-v1.1 todo items (SerDes test path, 1V2_CH measurement). User decided the KiCad files are the
+source of truth and production files come from KiCad, so the generators are deprecated.
+
 ## 35e2997 — 2026-11-20 — CH569 crystal check, watchdog/software reset, user-mode trap (D-034); v1.1 todos
 What: CH569 console `xtal` (TMR0 capture on PA9), `lastreset`, `wdtest`; RP2350 `clkout` (XOSC / n on GPIO21);
 python `xtal()`, `last_reset()`, `wdtest()`, `clkout()` + tests; D-034, D-028/D-030 corrected; hardware notes

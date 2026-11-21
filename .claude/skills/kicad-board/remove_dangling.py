@@ -34,7 +34,7 @@ def main():
     tmp = tempfile.mkdtemp()
     work = os.path.join(tmp, 'b.kicad_pcb')
     shutil.copy(src, work)
-    shutil.copy(os.path.join(ROOT, 'hardware', 'rp569.kicad_pro'), os.path.join(tmp, 'b.kicad_pro'))
+    shutil.copy(os.path.join(ROOT, 'hardware', 'rp569-routed.kicad_pro'), os.path.join(tmp, 'b.kicad_pro'))
     before = len(drc(work, tmp)['unconnected_items'])
     for n in range(10):
         d = drc(work, tmp)

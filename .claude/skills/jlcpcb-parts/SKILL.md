@@ -22,13 +22,17 @@ python3 .claude/skills/jlcpcb-parts/jlc.py --info C25744 C485916
 
 ## Where part numbers live
 
+Since v1.2 (D-036): in the `LCSC` / `MPN` fields of the symbols in `hardware/rp569-routed.kicad_sch`, edited in
+KiCad; the user exports BOM/CPL with the Fabrication Toolkit into `hardware/production/` (`bom.csv`,
+`positions.csv`). The board.py route below is deprecated (v1.0/v1.1):
+
 1. `hardware/gen/board.py`, table `LCSC_BY_VALUE`: `(lib_id, value)` → `(LCSC, MPN)`; `(lib_id, None)` is the
    fallback for every value of that symbol. `''` as LCSC = not stocked → consigned part.
 2. `gen_sch.py` / `gen_pcb.py` copy them into `LCSC` and `MPN` fields (needed for schematic parity).
 3. `gen_bom.py` (run by `build.sh`) writes `hardware/jlcpcb/rp569-bom.csv` and `rp569-cpl.csv`.
 4. Update `docs/bom.md` (table with class/stock/price) and the specification (D-014 and the part's decision).
 
-## Production files (hardware/jlcpcb/)
+## Production files (hardware/jlcpcb/, v1.1, deprecated: now hardware/production/ from KiCad)
 
 `python3 hardware/gen/gen_fab.py` writes everything JLCPCB needs from `hardware/rp569-routed.kicad_pcb`:
 

@@ -57,18 +57,18 @@ Requirements and design decisions (R-xx, D-xxx) are in
 
 | File | |
 |---|---|
-| [rp569-gerbers.zip](https://github.com/kelu124/rp569/raw/main/hardware/jlcpcb/rp569-gerbers.zip) | Gerbers + drill files (JLCPCB) |
-| [rp569-bom.csv](https://github.com/kelu124/rp569/blob/main/hardware/jlcpcb/rp569-bom.csv) | Assembly BOM with LCSC part numbers |
-| [rp569-cpl.csv](https://github.com/kelu124/rp569/blob/main/hardware/jlcpcb/rp569-cpl.csv) | Assembly placement |
+| [rp569-routed.zip](https://github.com/kelu124/rp569/raw/main/hardware/production/rp569-routed.zip) | Gerbers + drill files (JLCPCB) |
+| [bom.csv](https://github.com/kelu124/rp569/blob/main/hardware/production/bom.csv) | Assembly BOM with LCSC part numbers |
+| [positions.csv](https://github.com/kelu124/rp569/blob/main/hardware/production/positions.csv) | Assembly placement |
 | [Schematic (PDF)](https://github.com/kelu124/rp569/blob/main/hardware/rp569-schematic.pdf) | |
-| [KiCad board](https://github.com/kelu124/rp569/blob/main/hardware/rp569-routed.kicad_pcb) | Routed v1.0 board (KiCad 10) |
+| [KiCad board](https://github.com/kelu124/rp569/blob/main/hardware/rp569-routed.kicad_pcb) | Routed v1.2 board (KiCad 10) |
 
 ## How the design is made
 
-The KiCad project is generated from one Python file, `hardware/gen/board.py` (parts, footprints, pin→net map):
-`hardware/gen/build.sh` writes the schematic, the placed PCB and the net classes and runs ERC/DRC. Routing used
-KiCadRoutingTools (`hardware/gen/route_krt.sh`), finished by hand in pcbnew. `hardware/gen/gen_fab.py` writes the
-production files and `hardware/gen/gen_renders.py` the images. Details: [Layout and routing](layout.md).
+Up to v1.1 the KiCad project was generated from one Python file, `hardware/gen/board.py`, and routed with
+KiCadRoutingTools (`hardware/gen/route_krt.sh`), finished by hand in pcbnew. Since v1.2 the KiCad files are the
+source of truth, edited in KiCad, and the production files are exported from KiCad (Fabrication Toolkit) into
+`hardware/production/`; the generators are deprecated. `hardware/gen/gen_renders.py` still makes the images. Details: [Layout and routing](layout.md).
 
 ## References
 

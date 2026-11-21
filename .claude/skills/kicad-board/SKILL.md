@@ -1,14 +1,18 @@
 ---
 name: kicad-board
-description: Use when changing the rp569 hardware (parts, nets, footprints, placement, routing) — the board.py → KiCad generator workflow, its checks, and the Freerouting step.
+description: Use when changing or checking the rp569 hardware (parts, nets, footprints, placement, routing) — KiCad files are the source of truth since v1.2; check scripts, post-processing scripts, and the deprecated board.py generator.
 ---
 
 # rp569 KiCad workflow
 
-Everything in `hardware/` is generated. Never edit the `.kicad_sch` / `.kicad_pcb` by hand before hand routing
-starts (`CLAUDE.md`).
+**Since v1.2 (D-036) the KiCad files are the source of truth**: `hardware/rp569-routed.kicad_sch`, `.kicad_pcb`,
+`.kicad_pro`, edited by the user in KiCad. Production files are exported by the user in KiCad (Fabrication Toolkit)
+into `hardware/production/` and `hardware/gerber_to_order/`. The generator pipeline below is **deprecated**
+(`hardware/gen/README.md`): `board.py` describes v1.1 and must not be run on the current design; `gen_fab.py` and
+`hardware/jlcpcb/` are replaced. Still valid: the helper/check scripts in this folder, `add_header_labels.py`,
+`round_corners.py`, `gen_renders.py`.
 
-## Pipeline
+## Pipeline (deprecated, v1.0/v1.1)
 
 | Step | Script | Notes |
 |---|---|---|
@@ -37,7 +41,7 @@ re-route (`route_krt.sh`, then hand finishing) or apply the change in pcbnew on 
 
 | Script | Python | Use |
 |---|---|---|
-| `drc_check.py [board] [--pro P] [--json out]` | any | DRC against the **real** project rules (copies the board next to `hardware/rp569.kicad_pro`), lists unconnected links with coordinates and non-cosmetic violations. Default board: `hardware/rp569-routed.kicad_pcb` |
+| `drc_check.py [board] [--pro P] [--json out]` | any | DRC against the **real** project rules (copies the board next to `hardware/rp569-routed.kicad_pro`), lists unconnected links with coordinates and non-cosmetic violations. Default board: `hardware/rp569-routed.kicad_pcb` |
 | `board_metrics.py [board]` | `/usr/bin/python3` | HSPI lengths vs RCLK, USB pair skew/vias, In1 GND fill islands, tracks on In1, USB length not over In1 and why |
 | `remove_dangling.py in out [--keep NET..]` | `/usr/bin/python3` | Safe replacement for pcbnew's Cleanup: removes DRC-dangling items by uuid, repeats, refuses to write if unconnected goes up |
 | `via_check.py [board]` | `/usr/bin/python3` | Via sizes (anything but 0.3/0.5 mm through is flagged), vias whose hole is inside/touching a pad (solder wicking; the U7/U9 exposed-pad thermal vias are expected), In1 GND fill pieces with their position and GND vias |
@@ -50,7 +54,7 @@ progress (N → M unconnected), what is done, and the next links with coordinate
 tracks put on In1 by mistake (In1/In2 are adjacent in the layer list; the user accepted In1 tracks for v1.0,
 D-021, so check `board_metrics.py` keeps In1 one island and USB gaps are only via antipads), and new unconnected
 items after a Cleanup (stale zone fills). Never write the board while KiCad has it open (`~*.lck` next to it).
-After edits: `python3 hardware/gen/gen_fab.py` to refresh the JLCPCB files.
+After edits: the user re-exports the production files from KiCad (Fabrication Toolkit).
 
 ## Gotchas found so far
 

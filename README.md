@@ -13,12 +13,12 @@ First firmware for both chips in [`firmware/`](firmware/) (builds, not run on ha
 
 | File | Use |
 |---|---|
-| [`hardware/jlcpcb/rp569-gerbers.zip`](hardware/jlcpcb/rp569-gerbers.zip) | PCB order (gerbers + drill) |
-| [`hardware/jlcpcb/rp569-bom.csv`](hardware/jlcpcb/rp569-bom.csv) | Assembly BOM with LCSC part numbers |
-| [`hardware/jlcpcb/rp569-cpl.csv`](hardware/jlcpcb/rp569-cpl.csv) | Assembly placement (CPL) |
+| [`hardware/production/rp569-routed.zip`](hardware/production/rp569-routed.zip) | PCB order (gerbers + drill) |
+| [`hardware/production/bom.csv`](hardware/production/bom.csv) | Assembly BOM with LCSC part numbers |
+| [`hardware/production/positions.csv`](hardware/production/positions.csv) | Assembly placement (CPL) |
 
-Board to fabricate: [`hardware/rp569-routed.kicad_pcb`](hardware/rp569-routed.kicad_pcb). Regenerate the files
-with `python3 hardware/gen/gen_fab.py`. Two parts are not stocked by JLCPCB and must be consigned: CH569W and the
+Board to fabricate: [`hardware/rp569-routed.kicad_pcb`](hardware/rp569-routed.kicad_pcb). The files are exported
+from KiCad (Fabrication Toolkit plugin, board v1.2). Two parts are not stocked by JLCPCB and must be consigned: CH569W and the
 Amphenol GSB343K33HR USB3 connector ([`docs/bom.md`](docs/bom.md)).
 
 | Top | Bottom |
@@ -53,8 +53,8 @@ it can be power-cycled and forced into its bootloader during automated tests.
 
 | Path | Content |
 |------|---------|
-| `hardware/` | KiCad project, generated from `hardware/gen/board.py` (run `hardware/gen/build.sh`); `rp569-routed.kicad_pcb` = routed v1.0 board |
-| `hardware/jlcpcb/` | JLCPCB production files: gerbers zip, BOM, CPL |
+| `hardware/` | KiCad project `rp569-routed.*` (v1.2, edited in KiCad; `hardware/gen/` = deprecated generators of v1.0/v1.1) |
+| `hardware/production/` | JLCPCB production files (v1.2): gerbers zip, BOM, positions; `hardware/jlcpcb/` = old v1.1 set |
 | `python/` | Host library: finds the RP2350/CH569 ports by VID/PID/product/UID, one method per firmware command (`python/README.md`) |
 | `firmware/` | `rp2350/` USB command line (LED, `dfu`, CH569 power/boot/link), `ch569/` USB3 serial + SD drive with RP2350 link echo; see `firmware/README.md` |
 | `datasheet/` | Datasheets as PDF and Markdown (see `datasheet/README.md`) |

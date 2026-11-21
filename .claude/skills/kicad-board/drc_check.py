@@ -1,6 +1,6 @@
 """DRC a board against a given project's rules and summarise it (unconnected links with coordinates, violations).
 
-    python3 .claude/skills/kicad-board/drc_check.py [board.kicad_pcb] [--pro hardware/rp569.kicad_pro] [--json out]
+    python3 .claude/skills/kicad-board/drc_check.py [board.kicad_pcb] [--pro hardware/rp569-routed.kicad_pro] [--json out]
 
 Default board: hardware/rp569-routed.kicad_pcb. The board is copied next to the chosen project file into a temp
 dir first, so it is always graded against the real project rules (KRT steps write their own, laxer .kicad_pro).
@@ -21,7 +21,7 @@ COSMETIC = {'silk_overlap', 'silk_over_copper', 'lib_footprint_issues'}
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('board', nargs='?', default=os.path.join(ROOT, 'hardware', 'rp569-routed.kicad_pcb'))
-    ap.add_argument('--pro', default=os.path.join(ROOT, 'hardware', 'rp569.kicad_pro'))
+    ap.add_argument('--pro', default=os.path.join(ROOT, 'hardware', 'rp569-routed.kicad_pro'))
     ap.add_argument('--json', help='keep the DRC report here')
     a = ap.parse_args()
     tmp = tempfile.mkdtemp()

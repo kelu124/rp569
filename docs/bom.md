@@ -1,10 +1,10 @@
 # BOM for JLCPCB assembly
 
-Status: **v1.0, 2026-10-24.** Production files in `hardware/jlcpcb/`: `rp569-gerbers.zip` (board), `rp569-bom.csv`
-(BOM) and `rp569-cpl.csv` (placement, from the routed board `hardware/rp569-routed.kicad_pcb`), written by
-`hardware/gen/gen_fab.py` (DRC gate, gerbers, drill, then `gen_bom.py`; `build.sh` also re-runs `gen_bom.py`). LCSC numbers live in
-`hardware/gen/board.py` (`LCSC_BY_VALUE`) and are copied into the `LCSC` and `MPN` fields of every symbol and
-footprint.
+Status: **v1.0, 2026-10-24; production files v1.2 (2026-11-21).** v1.2 production files in `hardware/production/`
+(`bom.csv`, `positions.csv`, `rp569-routed.zip`), exported from KiCad by the user (D-036). LCSC numbers live in the
+`LCSC` and `MPN` fields of the symbols in `hardware/rp569-routed.kicad_sch` (edit them in KiCad); the table in
+`hardware/gen/board.py` (`LCSC_BY_VALUE`, deprecated) was their origin up to v1.1. v1.2 adds H5 (2-pin header)
+and R52 (1 kΩ 0402), not yet in the table below.
 
 Stock, class and price come from the [jlcparts](https://github.com/yaqwsx/jlcparts) snapshot of the JLCPCB
 catalogue dated 2026-10-23. **Check stock again on the JLCPCB site when ordering.**

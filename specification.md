@@ -37,6 +37,40 @@ All requested by the user, 2026-10-23.
 
 Newest first. Each entry: context, choice, alternatives, rationale, source (datasheet section).
 
+## D-036 — KiCad files are the source of truth; generators deprecated; production files from KiCad (status: accepted, 2026-11-21)
+Choice (user): from board v1.2 on, `hardware/rp569-routed.kicad_sch`, `.kicad_pcb` and `.kicad_pro` are the design,
+edited in KiCad. `hardware/gen/` (board.py, build.sh, gen_sch/pcb/pro/bom.py, gen_fab.py) is deprecated, kept for
+history (`hardware/gen/README.md`); the generated `rp569.kicad_pcb/pro` are deleted. Production files are exported
+by the user in KiCad with the Fabrication Toolkit plugin (`hardware/fabrication-toolkit-options.json`) into
+`hardware/production/` (gerber zip, bom.csv, positions.csv, designators.csv, netlist.ipc) and
+`hardware/gerber_to_order/`; `hardware/jlcpcb/` is the old v1.1 set. Part numbers live in the schematic's LCSC/MPN
+fields. The `EasyEDA` library entry (a Windows path) is removed from `hardware/fp-lib-table`; H5's footprint is
+embedded in the board. Archives `hardware_v*.zip` and `*.bak` are git-ignored.
+Why: the v1.2 changes were made directly in KiCad, so board.py no longer matches the board, and keeping the two in
+sync costs more than it gives once the board is hand-routed. Alternative: carry the v1.2 changes back into
+board.py (rejected). Supersedes the generator part of D-022 (gen_fab.py DRC gate): run the DRC in KiCad before
+exporting; `.claude/skills/kicad-board/drc_check.py` still checks the board (now against `rp569-routed.kicad_pro`).
+
+## D-035 — Board v1.2: USB pairs re-routed, SerDes header, 1V2_CH measured by the RP2350 (status: accepted, 2026-11-21)
+Changes against v1.1 (board #1, `rp569-routed.kicad_pcb` at d93d27b), made by the user in KiCad; numbers measured on
+the staged board with pcbnew (track length per net, vias per net).
+- USB3 SuperSpeed (fix for D-032): USB3_SSRX P/N 33.91/33.89 mm, 1 via per leg (was 44.5/37.9 mm, 0/3 vias);
+  USB3_SSTX 13.57/13.80 mm, 1 via per leg (was 15.4/10.1 mm); CH_SSTX 20.30/20.30 mm. ESD TPD2EUSB30 (U1, U10, U11,
+  U12) moved to B.Cu, in line with the pairs. Target from D-032: skew <= ~1 mm, symmetric vias: met.
+- USB2 pairs: USB3_D 34.27/34.27, USBC_D 23.18/23.16, RP_USB_D 15.52/15.52 mm, symmetric vias (was 5-9 mm skew).
+  Negative legs renamed `*_DM` -> `*_DN` (USB3_DN, USBC_DN, RP_USB_DN); firmware unaffected.
+- SerDes test path: CH569 GXM/GXP (pins 65/66, CH569DS1 chapter 16, was unconnected) routed as nets GXN/GXP, a
+  coupled pair (54.31 mm each, 1 via each) to H5, a 2-pin 0.1" header (PZ254V-11-02P). No series pads or test pads
+  (the todo proposal): the pair goes straight to the header, so no AC coupling on the board. Peer = a second rp569.
+- 1V2_CH monitor: R52 1 kΩ from 1V2_CH to RP_ADC5 (GPIO45/ADC5, RP2350 datasheet GPIO/ADC table), no divider (1.2 V
+  < 3.3 V ADC reference). RP_ADC5 is still EXT header pin 9, so that header pin now carries 1V2_CH: no solder jumper.
+  With the CH569 off, 1V2_CH is unpowered: the GPIO45 input must stay an input (no pull-up, no output) so it does not
+  back-feed the rail (power.md rules); 1 kΩ limits the current if it is driven by mistake.
+- Copper pours on the power rails (+3V3, +3V3_SW, 3V3_CH, 3V3_CH_SW, 1V2_CH, 1V2_CH_SW) besides GND; 118 parts
+  moved, 25 changed side (decoupling, the L1/L3 bucks on B.Cu); vias 424 -> 240.
+Alternatives: solder jumper on ADC5 to keep the EXT pin free (not done, one pin lost); SerDes on an RJ45 (not fitted,
+header is enough for the first tests). Open: 5 DRC errors (QR code too close to vias), see todo; board.py out of sync, see D-036.
+
 ## D-034 — CH569 crystal check, watchdog / software reset, user-mode trap (status: accepted, 2026-11-20)
 Tests 4 and 9 of the CH569 feature list, variant 0, board #1.
 Crystal: the RP2350 drives 12 MHz XOSC / 12000 = 1 kHz on GPIO21 (GPOUT0, RP2350 datasheet GPIO function table;
