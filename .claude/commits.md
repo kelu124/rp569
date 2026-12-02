@@ -6,6 +6,10 @@ What: ...
 Why: ...
 -->
 
+## pending — 2026-12-02 — Shrink the board photo (1200 px JPEG)
+What: `docs/images/rp569_v1.0.png` (2.6 MB, 1711 px) replaced by `docs/images/rp569_v1.0.jpg` (200 KB, 1200 px, q85); README link updated.
+Why: User asked to shrink the README photo to keep the repo light.
+
 ## e150139 — 2026-12-02 — README: photo of the assembled v1.0 board
 What: `docs/images/rp569_v1.0.png` (user's photo of board #1) shown at the top of `README.md` with a caption.
 Why: User asked for a picture of the actual board in the main README.
