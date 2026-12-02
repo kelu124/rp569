@@ -6,7 +6,7 @@ What: ...
 Why: ...
 -->
 
-## pending — 2026-12-02 — README: photo of the assembled v1.0 board
+## e150139 — 2026-12-02 — README: photo of the assembled v1.0 board
 What: `docs/images/rp569_v1.0.png` (user's photo of board #1) shown at the top of `README.md` with a caption.
 Why: User asked for a picture of the actual board in the main README.
 
