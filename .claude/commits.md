@@ -6,6 +6,10 @@ What: ...
 Why: ...
 -->
 
+## pending — 2026-12-02 — README: photo of the assembled v1.0 board
+What: `docs/images/rp569_v1.0.png` (user's photo of board #1) shown at the top of `README.md` with a caption.
+Why: User asked for a picture of the actual board in the main README.
+
 ## 1153b9a — 2026-11-21 — Board v1.2 (D-035); KiCad files become the source of truth (D-036)
 What: `hardware/rp569-routed.kicad_pcb/.kicad_sch/.kicad_pro` (user's v1.2 layout: USB3 SS + USB2 pairs coupled and
 matched, ESD in line, H5 GXN/GXP SerDes header, R52 1V2_CH -> GPIO45/ADC5, power pours, re-placement), generated

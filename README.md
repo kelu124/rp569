@@ -3,6 +3,10 @@
 An open hardware board (KiCad) that pairs a **Raspberry Pi RP2350B** with a **WCH CH569W**.
 The RP2350B generates high-speed data and the CH569 streams it to a host over **USB 3.0**.
 
+![rp569 v1.0, assembled board](docs/images/rp569_v1.0.png)
+
+*Board #1 (v1.0) as received from assembly: CH569W with SD slot and USB 3.0 Micro-B on the left, RP2350B with USB-C on the right.*
+
 Status: **v1.0** (tag `v1.0`). Schematic complete, PCB **fully routed** (4-layer, 50×70 mm, rounded corners,
 parts on both sides; 0 unconnected, 0 DRC errors) and **JLCPCB production files generated**. Before ordering:
 USB pairs as coupled pairs, silkscreen cleanup, impedance check (see [`docs/layout.md`](docs/layout.md)).
