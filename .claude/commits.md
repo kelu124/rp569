@@ -6,7 +6,7 @@ What: ...
 Why: ...
 -->
 
-## pending — 2026-12-02 — Shrink the board photo (1200 px JPEG)
+## 421ca91 — 2026-12-02 — Shrink the board photo (1200 px JPEG)
 What: `docs/images/rp569_v1.0.png` (2.6 MB, 1711 px) replaced by `docs/images/rp569_v1.0.jpg` (200 KB, 1200 px, q85); README link updated.
 Why: User asked to shrink the README photo to keep the repo light.
 
