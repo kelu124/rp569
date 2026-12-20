@@ -6,6 +6,13 @@ What: ...
 Why: ...
 -->
 
+## pending — 2026-12-20 — Board v1.2: CH569 current and 5 V rail sensing, GND pour on In2 (D-037, D-038)
+What: `hardware/rp569-routed.kicad_sch/.kicad_pcb` (R53, U13, R54-R58, C52-C55, net 5V_CH_RAW, zone GND_In2, J10 =
+C3197750, silkscreen v1.2), `hardware/production/` re-exported, `hardware/gerber_to_order/` and `hardware/jlcpcb/`
+removed, specification, pinmap, power, bom, production docs, logs.
+Why: User asked to measure the CH569 current, 5V_CH and 5V_SYS on free ADCs and to add a ground plane on In2; old
+fab sets removed so only the current one can be ordered.
+
 ## 421ca91 — 2026-12-02 — Shrink the board photo (1200 px JPEG)
 What: `docs/images/rp569_v1.0.png` (2.6 MB, 1711 px) replaced by `docs/images/rp569_v1.0.jpg` (200 KB, 1200 px, q85); README link updated.
 Why: User asked to shrink the README photo to keep the repo light.

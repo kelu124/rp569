@@ -41,19 +41,20 @@
 - [ ] **Board v1.2 bring-up checks** (layout done 2026-11-21, D-035):
   - USB3: console `usb3` must show `ready` > 0 and `lsusb -t` 5000M (D-032).
   - 1V2_CH on GPIO45/ADC5 through R52 (1 kΩ): add the reading to the RP2350 CLI next to 3V3_CH, with the matching
-    python `@command`; EXT header pin 5 (ADC5) now carries 1V2_CH, do not drive it. Check 1.15-1.3 V (CH569DS1 V12USB).
+    python `@command`; EXT header J4 pin 9 (ADC5) now carries 1V2_CH, do not drive it. Check 1.15-1.3 V (CH569DS1 V12USB).
   - SerDes (H5 = GXN/GXP): no-peer check first (`RB_SERD_DN_TST`, `R16_SERD_ANA_CFG1` bit 9, internal voltage on GXM),
     then two boards over a short twisted pair, then Cat6, 300 -> 600 -> 1200 Mb/s, count CRC/sequence errors
     (HydraUSB3 `wch-ch56x-bsp` `drv/CH56x_serdes.*`). Background in done.md 2026-11-20 / D-035.
   - SerDes power (~60 mA RX+TX, CH569DS1 current table): add to the AP2171W 1 A budget item below.
+- [ ] D-037 readings in the RP2350 CLI (ADC4 current 2 V/A, ADC3 5V_CH x 2, ADC2 5V_SYS x 2) with the python `@command`.
+- [ ] `board_metrics.py`: count arcs and use the `*_DN` net names (it reports false USB skew on v1.2).
 - [ ] v1.2 board: 5 DRC errors, all the F.Silkscreen QR code (13.8, 37.1) within 1 mm of HSPI_D4-D7 / 3V3_CH vias:
-  move or shrink the barcode, then re-export the production files from KiCad.
+  cosmetic, exported as is on 2026-12-20; move or shrink the barcode at the next board edit.
 - [ ] Schematic PDF `hardware/rp569-schematic.pdf` and `docs/bom.md` table are v1.1: re-export / add H5, R52.
-- [ ] Silkscreen version text on the v1.2 board reads "rp569 v1.1 21/11/2026": change to v1.2 if that is the name.
 - [ ] HSPI lengths: 19.9–32.6 mm vs RCLK 20.6 mm; tune outliers only if the bus runs near its limit (target ~±10 mm).
 - [ ] Silkscreen: ~68 labels over copper, connector/button labels (header pin labels on B.SilkS and RPDFU/BOOT done).
 - [ ] Silkscreen cleanup.
-- [ ] Consigned parts: CH569W and GSB343K33HR (LM66100 replaced by TPS2121, D-015).
+- [ ] Consigned part: CH569W; GSB343K33HR now C3197750, 62 in stock on 2026-12-20 (LM66100 replaced by TPS2121, D-015).
 - [ ] Check JLCPCB rotations in the placement preview; recheck stock before ordering.
 - [ ] Confirm the 3.3 µH alternative against the RP2350 HW design guide (AOTA-B201610S3R3 has 119 in stock).
 - [ ] Check AP2171W 1 A limit vs. CH569 + SD peak current (D-009).

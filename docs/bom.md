@@ -9,7 +9,7 @@ and R52 (1 kΩ 0402), not yet in the table below.
 Stock, class and price come from the [jlcparts](https://github.com/yaqwsx/jlcparts) snapshot of the JLCPCB
 catalogue dated 2026-10-23. **Check stock again on the JLCPCB site when ordering.**
 
-Summary: see the table below; 2 consigned parts (CH569W, GSB343K33HR). 2026-10-24: the four HSPI 33 Ω arrays
+Summary: see the table below; 1 consigned part (CH569W); GSB343K33HR is listed since 2026-12-20 as C3197750 (62 in stock). 2026-10-24: the four HSPI 33 Ω arrays
 (C25501, Extended) were dropped (D-018), one Extended line and its loading fee fewer. The LM66100 pair was replaced by a TI TPS2121 (C485916, D-015).
 Parts cost about $15.5 per board at quantity 1, excluding the consigned parts and assembly fees.
 
@@ -18,7 +18,7 @@ Parts cost about $15.5 per board at quantity 1, excluding the consigned parts an
 | Part | Refs | Why it stays | Options |
 |---|---|---|---|
 | WCH CH569W (QFN-68) | U10 | The whole point of the board; JLCPCB lists no CH569/CH565 | Buy from WCH/LCSC marketplace/AliExpress, send as consigned part |
-| Amphenol GSB343K33HR | J10 | Through-hole shell legs (R-16) | Consign; JLCPCB only has the SMT-shell GSB343133HR (C464578, 28 in stock) |
+| Amphenol GSB343K33HR | J10 | Through-hole shell legs (R-16) | Now C3197750 (62 in stock, 2026-12-20); consign only if it runs out |
 
 ## Changes made for JLCPCB
 
@@ -88,5 +88,5 @@ Parts cost about $15.5 per board at quantity 1, excluding the consigned parts an
 | 1 | 30MHz | X322530MOB4SI | C70592 | Extended | 7838 | 0.101 | Y2 |
 | 1 | CH BOOT JP | PZ254V-11-02P | C492401 | Extended | 1088237 | 0.0187 | J6 |
 | 1 | CH EXT | PZ254V-12-14P | C492424 | Extended | 33667 | 0.0932 | J9 |
-| 1 | USB3 Micro-B (CH569) | GSB343K33HR | — | **consign** | — | — | J10 |
+| 1 | USB3 Micro-B (CH569) | GSB343K33HR | C3197750 | Extended | 62 | 1.9506 | J10 |
 | 1 | microSD | DM3AT-SF-PEJM5 | C114218 | Extended | 16676 | 1.3966 | J11 |

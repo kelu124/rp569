@@ -13,8 +13,7 @@ How to order the v1.2 board, fabricated and assembled by JLCPCB. Background: [bi
 
 All three are exported by the user from the routed board `hardware/rp569-routed.kicad_pcb` in KiCad with the
 Fabrication Toolkit plugin (options in `hardware/fabrication-toolkit-options.json`), which also writes
-`designators.csv` and `netlist.ipc`. `hardware/gerber_to_order/` holds a second gerber zip made in KiCad for the
-JLCPCB order page. Run a DRC in KiCad before exporting. `hardware/jlcpcb/` holds the v1.1 files (written by the
+`designators.csv` and `netlist.ipc`. Run a DRC in KiCad before exporting. `hardware/jlcpcb/` (removed 2026-12-20, see the git history) held the v1.1 files (written by the
 deprecated `hardware/gen/gen_fab.py`): do not order from it.
 
 ## PCB order settings
@@ -32,8 +31,9 @@ deprecated `hardware/gen/gen_fab.py`): do not order from it.
 ## Assembly
 
 - **Both sides** are populated (decoupling capacitors and many passives are on the bottom).
-- **Two parts are not stocked by JLCPCB** and must be consigned (bought elsewhere and sent to JLCPCB) or soldered
-  by hand: the **WCH CH569W** (QFN-68) and the **Amphenol GSB343K33HR** USB3 Micro-B connector.
+- **One part is not stocked by JLCPCB** and must be consigned (bought elsewhere and sent to JLCPCB) or soldered
+  by hand: the **WCH CH569W** (QFN-68). The **Amphenol GSB343K33HR** USB3 Micro-B connector is C3197750
+  since 2026-12-20, low stock (62): check it when ordering.
 - The 2.54 mm headers are through-hole: JLCPCB fits them only with THT assembly, otherwise solder them by hand.
 - **Check every part's rotation** in JLCPCB's placement preview: the CPL uses KiCad's rotation convention, which
   differs from JLCPCB's for some packages.

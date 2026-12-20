@@ -44,7 +44,7 @@ Design, in KiCad, a board pairing a **Raspberry Pi RP2350B** (QFN-80, 48 GPIO) w
   `rp569-routed.kicad_pro`, edited by the user in KiCad. Check with `.claude/skills/kicad-board/drc_check.py` and
   `board_metrics.py`; never write the board while KiCad has it open.
 - **Production files are made by the user in KiCad** (Fabrication Toolkit) → `hardware/production/` (gerbers zip,
-  BOM, positions, IPC netlist) and `hardware/gerber_to_order/`. `hardware/jlcpcb/` is the old v1.1 set.
+  BOM, positions, IPC netlist). The old `gerber_to_order/` and `jlcpcb/` (v1.1) sets were removed 2026-12-20 (git history).
 - `hardware/gen/` is **deprecated** (see `hardware/gen/README.md`): `board.py` and the generators (`build.sh`,
   `gen_*.py`, `gen_fab.py`) described v1.1 and must not be run on the current design. Still usable on any board:
   `add_header_labels.py`, `round_corners.py`, `gen_renders.py`; routing chains (`route_krt.sh`, `route.py`) for history.

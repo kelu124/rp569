@@ -63,7 +63,7 @@ analyser inputs and drive the bus.
 | GPIO34 | PWM9 A | RP_LED_R | Discrete RGB LED (D-005), active low via series R |
 | GPIO35 | PWM9 B | RP_LED_G | |
 | GPIO38 | PWM11 A | RP_LED_B | |
-| GPIO40–45 | ADC0–5 / GPIO | EXT0–5 | RP EXT header 1x10: 3V3, DBG_TX, DBG_RX, ADC0–5, GND. Board v1.2: ADC5 (GPIO45) also reads 1V2_CH through R52 1 kΩ (D-035), keep it an input |
+| GPIO40–45 | ADC0–5 / GPIO | EXT0–5 | RP EXT header 1x10: 3V3, DBG_TX, DBG_RX, ADC0–5, GND. Board v1.2: ADC5 (GPIO45) also reads 1V2_CH through R52 1 kΩ (D-035), ADC4 (GPIO44) the CH569 current (2 V/A), ADC3 (GPIO43) 5V_CH / 2, ADC2 (GPIO42) 5V_SYS / 2 (D-037): keep them inputs. ADC0/ADC1 free |
 | GPIO31, GPIO39 | GPIO | RP_BTN1, RP_BTN2 | User buttons to GND, 10k pull-ups to +3V3 |
 | — | USB DP/DM | USB-C | Dedicated pins |
 | — | QSPI | Flash + BOOTSEL | Dedicated pins |

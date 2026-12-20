@@ -48,6 +48,9 @@ and the RP2350 sees it on FAULT# instead of the whole board browning out.
 |---|---|---|
 | GPIO29 | CH569_PWR_EN | Load-switch EN. **Pull-down**: CH569 stays off until the RP2350 firmware enables it, which avoids back-powering during RP2350 boot |
 | GPIO30 | CH569_PWR_FAULT# | AP2171W FLG# (open-drain, 10k pull-up to +3V3) |
+| GPIO42 (ADC2) | RP_ADC2 | 5V_SYS through 100k/100k (board v1.2, D-037) |
+| GPIO43 (ADC3) | RP_ADC3 | 5V_CH through 100k/100k, after the current shunt (v1.2, D-037) |
+| GPIO44 (ADC4) | RP_ADC4 | CH569 + SD current: 100 mΩ shunt R53 (5V_CH_RAW → 5V_CH) + INA180A1, 2 V/A (v1.2, D-037) |
 | GPIO46 (ADC6) | VBUS3_SENSE | VBUS_3 through 100k/47k (→ ~1.6 V at 5 V), divider at the USB3 connector (D-020) |
 | GPIO47 (ADC7) | CH3V3_SENSE | 3V3_CH through 100k/100k, divider at the 3V3_CH inductor: CH569 really on / off |
 

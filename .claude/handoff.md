@@ -4,6 +4,11 @@ Read this first when resuming. Details live in `specification.md` (D-xxx), `docs
 
 ## State
 
+- **2026-12-20: v1.2 with power sensing, ready to order** (D-037, D-038): CH569 current on ADC4 (2 V/A), 5V_CH on ADC3 and
+  5V_SYS on ADC2 (both x 2), GND pour on In2; routed by the user, 0 unconnected, parity 0. `hardware/production/` exported
+  17:53 and checked against the board (gerbers, drills, BOM, positions); the only fab set now. 5 DRC errors left = QR
+  code silkscreen near vias (cosmetic). Next: order, then the D-037 readings in the firmware + python library.
+
 - **2026-11-21: board v1.2** (D-035/D-036): user re-placed and re-routed the board in KiCad. The KiCad files
   `hardware/rp569-routed.*` are now the source of truth; `hardware/gen/` (board.py, build.sh, gen_fab.py) is
   deprecated; production files are exported by the user from KiCad into `hardware/production/` and

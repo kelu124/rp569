@@ -51,6 +51,24 @@ sync costs more than it gives once the board is hand-routed. Alternative: carry 
 board.py (rejected). Supersedes the generator part of D-022 (gen_fab.py DRC gate): run the DRC in KiCad before
 exporting; `.claude/skills/kicad-board/drc_check.py` still checks the board (now against `rp569-routed.kicad_pro`).
 
+## D-038 — GND pour on In2 (status: accepted, 2026-12-20)
+Asked by the user. Zone `GND_In2` on In2.Cu, same outline and settings as the In1 GND zone (0.1/0.1 mm, solid pads,
+priority 0); In2 tracks (ADC, 5V_CH, HSPI) cut it into 9 pieces, each tied to GND by at least one via. In1 stays the one
+continuous reference plane. Alternative: a power plane on In2, not needed with the existing rail pours.
+
+## D-037 — CH569 current, 5V_CH and 5V_SYS measured by the RP2350 (status: accepted, 2026-12-20)
+Asked by the user while v1.2 is still open; schematic and placement done by script, routing by the user.
+- Current: R53 100 mΩ 1 % 1206 (RL12FTNR100, 500 mW) in series after the AP2171W; its output and C5 are now net
+  `5V_CH_RAW`, everything after the shunt stays `5V_CH` (both CH569 bucks, so CH569 + SD card). U13 INA180A1 (20 V/V,
+  pinout A: 1 OUT, 2 GND, 3 IN+, 4 IN-, 5 VS, TI SBOS741H Table 6-1), then R54 1 kΩ / C52 100 nF (1.6 kHz) to ADC4
+  (GPIO44): **2 V/A**, about 1.6 A full scale against the AP2171W 1 A rating; 100 mV drop at 1 A. U13 runs from +3V3,
+  so its output cannot exceed the ADC supply.
+- Voltages: 5V_CH on ADC3 (GPIO43, R55/R56, C54), 5V_SYS on ADC2 (GPIO42, R57/R58, C55): 100k/100k, 100 nF at the
+  chip because of the 50 kΩ source. Reading x 2.
+- J4 pins 6-8 (ADC2-4) now carry these signals: do not drive them. ADC0/ADC1 (pins 4, 5) stay free.
+Alternatives: INA180A2 (50 V/V) with 50 mΩ: half the drop, 1.3 A full scale only; shunt before the switch: would also
+see the switch, no benefit. ADC0-2 instead of ADC2-4: no difference, the free pins stay next to each other.
+
 ## D-035 — Board v1.2: USB pairs re-routed, SerDes header, 1V2_CH measured by the RP2350 (status: accepted, 2026-11-21)
 Changes against v1.1 (board #1, `rp569-routed.kicad_pcb` at d93d27b), made by the user in KiCad; numbers measured on
 the staged board with pcbnew (track length per net, vias per net).
