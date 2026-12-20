@@ -6,7 +6,7 @@ What: ...
 Why: ...
 -->
 
-## pending — 2026-12-20 — Board v1.2: CH569 current and 5 V rail sensing, GND pour on In2 (D-037, D-038)
+## 61a5338 — 2026-12-20 — Board v1.2: CH569 current and 5 V rail sensing, GND pour on In2 (D-037, D-038)
 What: `hardware/rp569-routed.kicad_sch/.kicad_pcb` (R53, U13, R54-R58, C52-C55, net 5V_CH_RAW, zone GND_In2, J10 =
 C3197750, silkscreen v1.2), `hardware/production/` re-exported, `hardware/gerber_to_order/` and `hardware/jlcpcb/`
 removed, specification, pinmap, power, bom, production docs, logs.
